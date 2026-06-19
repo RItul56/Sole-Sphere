@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoleSphere Footwear</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand-mark" href="#home" aria-label="SoleSphere home">
+        <span class="brand-icon">S</span>
+        <span>SoleSphere</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#brands">Brands</a>
+        <div class="dropdown">
+          <button class="dropdown-trigger">Categories</button>
+          <div class="dropdown-menu">
+            <a href="#products" data-category-link="Sneakers">Sneakers</a>
+            <a href="#products" data-category-link="Running Shoes">Running</a>
+            <a href="#products" data-category-link="Football Shoes">Football</a>
+            <a href="#products" data-category-link="Badminton Shoes">Badminton</a>
+            <a href="#products" data-category-link="Casual Shoes">Casual</a>
+            <a href="#products" data-category-link="Training Shoes">Training</a>
+            <a href="#products" data-category-link="Outdoor Shoes">Outdoor</a>
+          </div>
+        </div>
+        <a href="#offers">Offers</a>
+        <a href="#admin">Admin</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="search-shell">
+          <input id="searchInput" type="search" placeholder="Search shoes, brands, colors" autocomplete="off">
+          <div class="suggestions" id="suggestions" role="listbox"></div>
+        </div>
+        <button class="icon-button" id="wishlistButton" aria-label="Open wishlist">♡<span id="wishlistCount">0</span></button>
+        <button class="icon-button" id="cartButton" aria-label="Open cart">🛒<span id="cartCount">0</span></button>
+        <button class="primary-small" data-open-auth="login">Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1500&q=85" alt="">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">New season footwear marketplace</p>
+        <h1>SoleSphere</h1>
+        <p class="hero-copy">Shop performance, streetwear, training, and outdoor shoes from Nike, Adidas, Puma, Reebok, Campus, Sega, Nivia, New Balance, Woodland, and more.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#products">Shop Collection</a>
+          <a class="button secondary" href="#offers">View Offers</a>
+        </div>
+      </div>
+      <aside class="hero-offer" aria-label="Current offer">
+        <span>Weekend Drop</span>
+        <strong>Up to 45% off</strong>
+        <small>Express delivery on selected pairs</small>
+      </aside>
+    </section>
+
+    <section class="trust-strip" aria-label="Store benefits">
+      <div><strong>10k+</strong><span>verified pairs</span></div>
+      <div><strong>4.8/5</strong><span>average rating</span></div>
+      <div><strong>Same-day</strong><span>delivery in metros</span></div>
+      <div><strong>Easy</strong><span>size exchanges</span></div>
+    </section>
+
+    <section class="section" id="offers">
+      <div class="section-heading">
+        <p class="eyebrow">Limited offers</p>
+        <h2>Fresh deals for every stride</h2>
+      </div>
+      <div class="offer-grid">
+        <article class="offer-card">
+          <span>Running Week</span>
+          <h3>Buy 2 performance pairs, save extra 15%</h3>
+          <p>Nike, Adidas, New Balance, Puma</p>
+        </article>
+        <article class="offer-card accent">
+          <span>Campus Days</span>
+          <h3>Student-ready sneakers from ₹999</h3>
+          <p>Campus, Sega, Nivia, Reebok</p>
+        </article>
+        <article class="offer-card dark">
+          <span>Trail Pack</span>
+          <h3>Outdoor shoes with free express delivery</h3>
+          <p>Woodland, New Balance, Puma</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="brands">
+      <div class="section-heading">
+        <p class="eyebrow">Brand rooms</p>
+        <h2>Shop by brand and sport</h2>
+      </div>
+      <div class="brand-grid" id="brandGrid"></div>
+    </section>
+
+    <section class="shop-layout section" id="products">
+      <aside class="filters" aria-label="Product filters">
+        <div class="filter-header">
+          <h2>Filters</h2>
+          <button id="clearFilters">Clear</button>
+        </div>
+        <label>Brand<select id="brandFilter"><option value="">All brands</option></select></label>
+        <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+        <label>Gender<select id="genderFilter"><option value="">All</option><option>Men</option><option>Women</option><option>Unisex</option><option>Kids</option></select></label>
+        <label>Color<select id="colorFilter"><option value="">All colors</option></select></label>
+        <label>Rating<select id="ratingFilter"><option value="">Any rating</option><option value="4.5">4.5+</option><option value="4">4+</option><option value="3.5">3.5+</option></select></label>
+        <label>Size System<select id="sizeSystem"><option>India</option><option>US</option><option>UK</option><option>EU</option></select></label>
+        <label>Size<select id="sizeFilter"><option value="">Any size</option></select></label>
+        <label>Max Price <span id="priceLabel">₹12,000</span><input id="priceRange" type="range" min="900" max="12000" value="12000" step="100"></label>
+      </aside>
+
+      <div class="product-area">
+        <div class="product-toolbar">
+          <div>
+            <p class="eyebrow">Featured products</p>
+            <h2 id="productCount">All shoes</h2>
+          </div>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="priceAsc">Price: Low to High</option>
+            <option value="priceDesc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section product-detail" id="productDetail" hidden>
+      <div class="detail-gallery" id="detailGallery"></div>
+      <div class="detail-copy">
+        <p class="eyebrow" id="detailBrand"></p>
+        <h2 id="detailName"></h2>
+        <p id="detailPrice"></p>
+        <p id="detailSpecs"></p>
+        <div id="detailSizes" class="size-pills"></div>
+        <div class="review-list" id="detailReviews"></div>
+        <button class="button primary" id="detailAdd">Add to Cart</button>
+      </div>
+      <div class="related-products">
+        <h3>Related products</h3>
+        <div id="relatedProducts"></div>
+      </div>
+    </section>
+
+    <section class="section checkout-section" id="checkout">
+      <div class="section-heading">
+        <p class="eyebrow">Secure checkout</p>
+        <h2>Delivery and payment</h2>
+      </div>
+      <div class="checkout-grid">
+        <form class="checkout-form" id="checkoutForm">
+          <input required placeholder="Full name">
+          <input required type="email" placeholder="Email address">
+          <input required placeholder="Delivery address">
+          <div class="delivery-options">
+            <label><input type="radio" name="delivery" value="Standard" checked> Standard <span>₹99</span></label>
+            <label><input type="radio" name="delivery" value="Express"> Express <span>₹199</span></label>
+            <label><input type="radio" name="delivery" value="Same-Day"> Same-Day <span>₹349</span></label>
+          </div>
+          <input required placeholder="Card number">
+          <button class="button primary" type="submit">Place Secure Order</button>
+        </form>
+        <aside class="order-summary">
+          <h3>Order summary</h3>
+          <div id="summaryItems"></div>
+          <strong id="summaryTotal">₹0</strong>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="section-heading">
+        <p class="eyebrow">Customer voices</p>
+        <h2>Trusted by athletes and everyday movers</h2>
+      </div>
+      <div class="testimonial-grid">
+        <blockquote>“The size filters nailed my UK fit and delivery arrived before match day.”<cite>Arjun M.</cite></blockquote>
+        <blockquote>“Clean brand sections, real reviews, and checkout felt quick.”<cite>Neha S.</cite></blockquote>
+        <blockquote>“Finally found Woodland outdoor shoes and New Balance runners in one place.”<cite>Dev K.</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="section admin-panel" id="admin">
+      <div class="section-heading">
+        <p class="eyebrow">Admin panel</p>
+        <h2>Manage commerce operations</h2>
+      </div>
+      <div class="admin-grid">
+        <article><strong id="adminProducts">0</strong><span>Products</span></article>
+        <article><strong id="adminOrders">12</strong><span>Orders</span></article>
+        <article><strong id="adminCustomers">438</strong><span>Customers</span></article>
+        <article><strong id="adminInventory">0</strong><span>Inventory units</span></article>
+      </div>
+      <div class="admin-table" id="adminTable"></div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header"><h2>Cart</h2><button data-close-drawer>×</button></div>
+    <div id="cartItems"></div>
+    <a class="button primary full" href="#checkout" data-close-drawer>Checkout</a>
+  </aside>
+
+  <aside class="drawer" id="wishlistDrawer" aria-hidden="true">
+    <div class="drawer-header"><h2>Wishlist</h2><button data-close-wishlist>×</button></div>
+    <div id="wishlistItems"></div>
+  </aside>
+
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuth">×</button>
+      <div class="tabs">
+        <button class="active" data-auth-tab="login">Login</button>
+        <button data-auth-tab="register">Register</button>
+        <button data-auth-tab="forgot">Forgot</button>
+        <button data-auth-tab="profile">Profile</button>
+      </div>
+      <form class="auth-form active" id="loginForm" data-auth-panel="login">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button class="button primary" type="submit">Login</button>
+      </form>
+      <form class="auth-form" id="registerForm" data-auth-panel="register">
+        <input placeholder="Full name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button class="button primary" type="submit">Create Account</button>
+      </form>
+      <form class="auth-form" id="forgotForm" data-auth-panel="forgot">
+        <input type="email" placeholder="Account email" required>
+        <button class="button primary" type="submit">Send Reset Link</button>
+      </form>
+      <div class="auth-form profile-panel" data-auth-panel="profile">
+        <strong id="profileName">Guest shopper</strong>
+        <span id="profileEmail">Login to sync cart, wishlist, and orders.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
